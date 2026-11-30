@@ -6,6 +6,9 @@ export const getMediaType = (movie) =>
 export const getMovieKey = (movie) => `${getMediaType(movie)}:${movie?.id}`;
 export const getMoviePath = (movie) => `/${getMediaType(movie)}/${movie.id}`;
 
+export const getMovieTitle = (movie) =>
+  [movie?.title, movie?.name].find((value) => typeof value === "string" && value.trim())?.trim() || "Untitled";
+
 // Store card metadata only, not the large credits/reviews payload from details.
 const snapshot = (movie) => {
   if (!movie || !Number.isSafeInteger(Number(movie.id)) || Number(movie.id) <= 0 ||
@@ -40,4 +43,12 @@ export const toggleMovie = (items, movie) => {
   return items.some((entry) => getMovieKey(entry) === key)
     ? items.filter((entry) => getMovieKey(entry) !== key)
     : [...items, item];
+};
+
+export const restoreMovie = (items, movie, index) => {
+  const item = snapshot(movie);
+  if (!item || items.some((entry) => getMovieKey(entry) === getMovieKey(item))) return items;
+
+  const position = Math.min(index, items.length);
+  return [...items.slice(0, position), item, ...items.slice(position)];
 };

@@ -1,7 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faBars } from "@fortawesome/free-solid-svg-icons";
-import { faStar } from "@fortawesome/free-regular-svg-icons";
+import { faBookmark } from "@fortawesome/free-regular-svg-icons";
 import HeaderLeft from "./HeaderLeft";
 import HeaderSearch from "./HeaderSearch";
 import HeaderRight from "./HeaderRight";
@@ -91,7 +91,7 @@ function Header({
           aria-current={currentPage === "watchlist" ? "page" : undefined}
           onClick={() => onNavigate("watchlist")}
         >
-          <FontAwesomeIcon icon={faStar} aria-hidden="true" />
+          <FontAwesomeIcon icon={faBookmark} aria-hidden="true" />
           <WatchlistNotification count={watchlistCount} />
         </button>
 

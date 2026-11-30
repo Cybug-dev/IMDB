@@ -38,8 +38,9 @@
   --card-meta-size: 0.86rem;
   --card-chip-height: 1.55rem;
   --card-action-size: 2.15rem;
-  --font-display: "Sora", "Plus Jakarta Sans", "Segoe UI", sans-serif;
-  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  --font-body: "Plus Jakarta Sans Variable", "Segoe UI", sans-serif;
+  --font-display: "Sora Variable", var(--font-body);
+  font-family: var(--font-body);
   color: var(--text-primary);
   background: var(--page-bg);
   font-synthesis: none;

@@ -1,4 +1,4 @@
-import { faHeart, faStar } from "@fortawesome/free-regular-svg-icons";
+import { faHeart, faBookmark } from "@fortawesome/free-regular-svg-icons";
 import {
   faArrowRightToBracket,
   faHouse,
@@ -12,7 +12,7 @@ export const primaryNavItems = [
 ];
 
 export const headerActions = [
-  { label: "Watchlist", icon: faStar, page: "watchlist" },
+  { label: "Watchlist", icon: faBookmark, page: "watchlist" },
   { label: "Favorites", icon: faHeart, page: "favorites" },
   { label: "Sign In", icon: faArrowRightToBracket, page: null },
 ];
@@ -20,5 +20,5 @@ export const headerActions = [
 export const mobileNavItems = [
   ...primaryNavItems,
   { label: "Favorites", icon: faHeart, page: "favorites" },
-  { label: "Watchlist", icon: faStar, page: "watchlist" },
+  { label: "Watchlist", icon: faBookmark, page: "watchlist" },
 ];
