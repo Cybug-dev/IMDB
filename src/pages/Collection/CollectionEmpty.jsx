@@ -1,24 +1,17 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
-function CollectionEmpty({ title, desc, icon, iconColor, onBrowse }) {
+function CollectionEmpty({ title, description, Icon: CollectionIcon }) {
+  const Icon = CollectionIcon;
   return (
-    <div className="collection-empty">
-      <FontAwesomeIcon
-        icon={icon}
-        className="collection-empty__icon"
-        style={{ color: iconColor }}
-      />
-      <h2 className="collection-empty__title heading">{title}</h2>
-      <p className="collection-empty__desc">{desc}</p>
-
-      <button
-        type="button"
-        className="collection-empty__cta"
-        onClick={onBrowse}
-      >
-        Browse Movies
-      </button>
-    </div>
+    <section className="collection-empty" aria-label={title}>
+      <span className="collection-empty__icon"><Icon size={27} aria-hidden="true" /></span>
+      <h2>{title}</h2>
+      <p>{description}</p>
+      <Link to="/movies" className="collection-button collection-button--primary">
+        Browse movies <ArrowRight size={17} aria-hidden="true" />
+      </Link>
+    </section>
   );
 }
 

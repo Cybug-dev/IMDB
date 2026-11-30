@@ -41,7 +41,7 @@ function App() {
     watchlist, favorites,
     onToggleWatchlist: handleToggleWatchlist,
     onToggleFavorite: handleToggleFavorite,
-    onClearCollection: handleClearCollection,
+    onClearCollection, onRemoveFromCollection,
   } = collections;
   const [isHeaderGlass, setIsHeaderGlass] = useState(false);
   const [headerHeight, setHeaderHeight] = useState(0);
@@ -160,12 +160,12 @@ function App() {
           path="/watchlist"
           element={
             <CollectionPage
+              key="watchlist"
               type="watchlist"
-              items={watchlist}
-              onClear={() => handleClearCollection("watchlist")}
-              onNavigate={handleNavigate}
-              onToggleWatchlist={handleToggleWatchlist}
-              onToggleFavorite={handleToggleFavorite}
+              watchlist={watchlist}
+              favorites={favorites}
+              onClear={onClearCollection}
+              onRemove={onRemoveFromCollection}
             />
           }
         />
@@ -173,12 +173,12 @@ function App() {
           path="/favorites"
           element={
             <CollectionPage
+              key="favorites"
               type="favorites"
-              items={favorites}
-              onClear={() => handleClearCollection("favorites")}
-              onNavigate={handleNavigate}
-              onToggleWatchlist={handleToggleWatchlist}
-              onToggleFavorite={handleToggleFavorite}
+              watchlist={watchlist}
+              favorites={favorites}
+              onClear={onClearCollection}
+              onRemove={onRemoveFromCollection}
             />
           }
         />

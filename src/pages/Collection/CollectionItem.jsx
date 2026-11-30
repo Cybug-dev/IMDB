@@ -1,59 +1,63 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faTrash } from "@fortawesome/free-solid-svg-icons";
+import { Bookmark, Film, Heart, Star, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import ImageWithSkeleton from "../../components/ImageWithSkeleton/ImageWithSkeleton";
-import MovieCardActions from "../../components/MovieCardActions/MovieCardActions";
-import MovieCardWithCollections from "../../components/MovieCardWithCollections";
-// import { faBookMark } from "@fortawesome/free-regular-svg-icons";
-// import { faHeart } from "@fortawesome/free-solid-svg-icons";
+import { useMovieActions } from "../../context/MovieCollectionsContext";
+import { posterUrl } from "../../queries/movieQueries";
+import { getMediaType, getMoviePath, getMovieTitle } from "../../utils/movieCollections";
 
-const IMG_BASE = "https://image.tmdb.org/t/p/w500";
-const FALLBACK_POSTER =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 300'%3E%3Crect width='200' height='300' fill='%23333'/%3E%3Ctext x='100' y='150' font-family='Arial' font-size='20' fill='white' text-anchor='middle'%3ENo Image%3C/text%3E%3C/svg%3E";
-
-function CollectionItem({ movie, type, onToggleWatchlist, onToggleFavorite, ...actions }) {
-  const title = movie.title || movie.name || "Untitled Movie";
-  const posterSrc = movie.poster_path
-    ? `${IMG_BASE}${movie.poster_path}`
-    : FALLBACK_POSTER;
-
-  const handleRemove = () => {
-    type === "watchlist" ? onToggleWatchlist(movie) : onToggleFavorite(movie);
-  };
+function CollectionItem({ movie, type, onRemove }) {
+  const { isInFavorites, isInWatchlist, onToggleFavorite, onToggleWatchlist } = useMovieActions(movie);
+  const title = getMovieTitle(movie);
+  const path = getMoviePath(movie);
+  const isTV = getMediaType(movie) === "tv";
+  const year = (isTV ? movie.first_air_date || movie.release_date : movie.release_date)?.match?.(/^\d{4}/)?.[0];
+  const rating = Number(movie.vote_average);
+  const onWatchlist = type === "watchlist";
+  const OtherIcon = onWatchlist ? Heart : Bookmark;
+  const isInOther = onWatchlist ? isInFavorites : isInWatchlist;
+  const otherLabel = onWatchlist ? "favorites" : "watchlist";
+  const otherAction = onWatchlist ? onToggleFavorite : onToggleWatchlist;
+  const actionLabel = `${isInOther ? "Remove" : "Add"} ${title} ${isInOther ? "from" : "to"} ${otherLabel}`;
 
   return (
-    <div className="collection-item" data-movie-actions>
-      <ImageWithSkeleton
-        src={posterSrc}
-        alt={title}
-        className="collection-item__poster"
-        loading="lazy"
-      />
-
-      <div className="collection-item__hover">
-        <div className="collection-item__hover-top">
-          <span className="collection-item__title">{title}</span>
+    <article className="collection-item">
+      <Link className="collection-item__poster" to={path} aria-label={`View details for ${title}`}>
+        <ImageWithSkeleton
+          src={posterUrl(movie.poster_path, "w342")}
+          alt=""
+          fallback={<span className="collection-item__fallback" aria-hidden="true"><Film size={30} /></span>}
+        />
+      </Link>
+      <div className="collection-item__body">
+        <div className="collection-item__meta">
+          <span>{isTV ? "TV series" : "Movie"}</span>
+          {year && <span>{year}</span>}
+          {rating > 0 && (
+            <span className="collection-item__rating" aria-label={`Rating ${rating.toFixed(1)} out of 10`}>
+              <Star size={13} fill="currentColor" aria-hidden="true" />{rating.toFixed(1)}
+            </span>
+          )}
         </div>
+        <h2><Link to={path}>{title}</Link></h2>
+      </div>
+      <div className="collection-item__actions">
+        <button type="button" className="collection-item__remove" aria-label={`Remove ${title} from ${type}`} onClick={onRemove}>
+          <X size={17} aria-hidden="true" />
+          Remove
+        </button>
         <button
-          className="collection-item__remove"
           type="button"
-          aria-label={`Remove ${title}`}
-          onClick={handleRemove}
+          className={`collection-item__secondary collection-item__secondary--${otherLabel}`}
+          aria-label={actionLabel}
+          title={actionLabel}
+          aria-pressed={isInOther}
+          onClick={() => otherAction(movie)}
         >
-          <FontAwesomeIcon icon={faTrash} />
-          <span>Remove</span>
+          <OtherIcon size={18} aria-hidden="true" fill={isInOther ? "currentColor" : "none"} />
         </button>
       </div>
-      <MovieCardActions
-        movie={movie}
-        {...actions}
-        onToggleWatchlist={onToggleWatchlist}
-        onToggleFavorite={onToggleFavorite}
-        position="top"
-      />
-    </div>
+    </article>
   );
 }
 
-export default function ConnectedCollectionItem(props) {
-  return <MovieCardWithCollections {...props} component={CollectionItem} />;
-}
+export default CollectionItem;

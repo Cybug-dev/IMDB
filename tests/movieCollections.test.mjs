@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getMovieKey, getMoviePath, parseCollections, toggleMovie } from "../src/utils/movieCollections.js";
+import { getMovieKey, getMoviePath, parseCollections, restoreMovie, toggleMovie } from "../src/utils/movieCollections.js";
 
 const movie = { id: 42, title: "A movie", poster_path: "/poster.jpg", media_type: "movie" };
 
@@ -48,4 +48,14 @@ test("invalid actions leave state unchanged", () => {
   const items = [movie];
   assert.equal(toggleMovie(items, null), items);
   assert.equal(toggleMovie(items, { id: "not-an-id" }), items);
+});
+
+test("undo restores the saved title in order without duplicating a re-added title", () => {
+  const first = { ...movie, id: 1 };
+  const last = { ...movie, id: 2 };
+  const changedList = [first, last];
+  const restored = restoreMovie(changedList, movie, 1);
+  assert.deepEqual(restored, [first, movie, last]);
+  assert.equal(restoreMovie(restored, movie, 1), restored);
+  assert.deepEqual(changedList, [first, last]);
 });

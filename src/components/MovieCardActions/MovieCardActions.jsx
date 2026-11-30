@@ -9,7 +9,7 @@ export default function MovieCardActions({ movie, onToggleWatchlist, onToggleFav
     { toggle: onToggleWatchlist, active: isInWatchlist, kind: "watchlist", Icon: Bookmark,
       label: isInWatchlist ? "Remove from watchlist" : "Add to watchlist" },
     { toggle: onToggleFavorite, active: isInFavorites, kind: "favorite", Icon: Heart,
-      label: isInFavorites ? "Remove from favourites" : "Add to favourites" },
+      label: isInFavorites ? "Remove from favorites" : "Add to favorites" },
   ].filter(({ toggle }) => typeof toggle === "function");
   if (!actions.length) return null;
   return (
