@@ -60,7 +60,7 @@ function CollectionPage({ type, watchlist, favorites, onClear, onRemove }) {
   function removeTitle(event, movie) {
     const row = event.currentTarget.closest("li");
     const neighbor = row.nextElementSibling ?? row.previousElementSibling;
-    const nextControl = neighbor?.querySelector(".collection-item__remove") ?? heading.current;
+    const nextControl = neighbor?.querySelector(".collection-item__more") ?? heading.current;
     nextControl.focus({ preventScroll: true });
     onRemove(type, movie);
   }
