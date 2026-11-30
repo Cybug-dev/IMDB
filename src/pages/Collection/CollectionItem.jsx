@@ -57,7 +57,7 @@ function CollectionItem({ movie, type, onRemove }) {
           aria-pressed={isInOther}
           onClick={() => otherAction(movie)}
         >
-          <OtherIcon size={18} aria-hidden="true" fill={isInOther ? "currentColor" : "none"} />
+          <OtherIcon size={14} aria-hidden="true" fill={isInOther ? "currentColor" : "none"} />
         </button>
         <div
           ref={menu}
@@ -77,7 +77,7 @@ function CollectionItem({ movie, type, onRemove }) {
             aria-controls={actionsId}
             onClick={() => setActionsOpen(!actionsOpen)}
           >
-            <Ellipsis size={22} aria-hidden="true" />
+            <Ellipsis size={17} aria-hidden="true" />
           </button>
           <div id={actionsId} className="collection-item__menu" hidden={!actionsOpen}>
             <button
@@ -86,7 +86,7 @@ function CollectionItem({ movie, type, onRemove }) {
               aria-label={`Remove ${title} from ${type}`}
               onClick={onRemove}
             >
-              <Trash2 size={16} aria-hidden="true" />
+              <Trash2 size={13} aria-hidden="true" />
               Remove from {type}
             </button>
           </div>
